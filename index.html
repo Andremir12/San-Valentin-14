@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<!-- Fuente elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Playfair Display', serif;
+  background:
+    radial-gradient(circle at top left, #ffd6e7, transparent 40%),
+    radial-gradient(circle at bottom right, #f7b7d3, transparent 40%),
+    #fde8f1;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  width:100%;
+  height:100vh;
+  padding:20px;
+  justify-content:center;
+  align-items:center;
+}
+
+.page.active{
+  display:flex;
+}
+
+.carta{
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.6),
+      rgba(255,255,255,0.6) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    #fce4ec;
+  border-radius:18px;
+  padding:28px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+  text-align:center;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.carta img{
+  width:100%;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+.carta p{
+  font-size:18px;
+  color:#5c2a3a;
+  line-height:1.7;
+}
+
+.next{
+  margin-top:20px;
+  font-style:italic;
+  color:#8a3b5f;
+  cursor:pointer;
+}
+
+/* SOBRE */
+#sobre{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.envelope{
+  width:260px;
+  height:180px;
+  background:#f7b7d3;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg, transparent 50%, #f4a7c6 50%);
+  border-radius:12px;
+}
+
+.heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:40px;
+  color:#c2185b;
+}
+
+/* VIDEO */
+.video{
+  width:100%;
+  border-radius:14px;
+}
+
+/* MOMENTOS */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.grid div{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.grid img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.overlay-content{
+  background:#fde8f1;
+  padding:20px;
+  border-radius:14px;
+  max-width:320px;
+  text-align:center;
+}
+
+/* FINAL */
+.titulo-final{
+  font-family:'Great Vibes', cursive;
+  font-size:48px;
+  color:#ff4da6;
+  text-shadow:0 0 12px #ff4da6;
+  cursor:pointer;
+}
+
+.opciones button{
+  margin:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.si{background:#ff9ecf;}
+.no{background:#e0e0e0;}
+
+#respuesta{
+  margin-top:15px;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div id="sobre">
+  <div class="envelope" onclick="abrirCarta()">
+    <div class="heart">❤</div>
+  </div>
+</div>
+
+<!-- PAGINA 1 -->
+<section class="page" id="p1">
+  <div class="carta">
+    <img src="foto1.jpeg">
+    <p>
+      Mi prometida hermosa.<br>
+      Despues de todo este tiempo hermoso contigo<br>
+      Estamos a punto de llegar a ese dia .
+    </p>
+    <div class="next" onclick="nextPage()">Continuar ✿</div>
+  </div>
+</section>
+
+<!-- PAGINA 2 - POESÍA -->
+<section class="page" id="p2">
+  <div class="carta">
+    <img src="poesia.jpeg">
+    <p style="font-style:italic">
+      “Por una mirada, un mundo;<br>
+      por una sonrisa, un cielo;<br>
+      por un beso… yo no sé<br>
+      qué te diera por un beso.”
+      <br><br>
+      Porque la belleza no solo se ve,<br>
+      también se siente en el alma.
+      <br><br>
+      — Gustavo Adolfo Bécquer
+    </p>
+    <div class="next" onclick="nextPage()">Continuar ✿</div>
+  </div>
+</section>
+
+<!-- PAGINA 3 - MOMENTOS -->
+<section class="page" id="p3">
+  <div class="carta">
+    <h3>Momentos inolvidables</h3>
+    <div class="grid">
+      <div onclick="mostrarTexto('Mi primer regalo en tu cumpleaños')"><img src="m1.jpeg"></div>
+      <div onclick="mostrarTexto('Donde ocurrio nuestro primer beso')"><img src="m2.jpeg"></div>
+      <div onclick="mostrarTexto('El primer viaje de nuestra vida')"><img src="m3.jpeg"></div>
+      <div onclick="mostrarTexto('El anillo de promesa que te di')"><img src="m4.jpeg"></div>
+    </div>
+    <div class="next" onclick="nextPage()">Continuar ✿</div>
+  </div>
+</section>
+
+<!-- PAGINA 4 - VIDEO -->
+<section class="page" id="p4">
+  <div class="carta">
+    <video class="video" controls>
+      <!-- AQUÍ PONES TU VIDEO -->
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <div class="next" onclick="nextPage()">Continuar ✿</div>
+  </div>
+</section>
+
+<!-- PAGINA 5 - FINAL -->
+<section class="page" id="p5">
+  <div class="carta">
+    <div class="titulo-final" onclick="brillar()">¿Quieres ser mi San Valentín?</div>
+    <div class="opciones">
+      <button class="si" onclick="respuestaSi()">Sí</button>
+      <button class="no" onclick="respuestaNo()">No</button>
+    </div>
+    <p id="respuesta"></p>
+    <p class="next" onclick="resetAll()">Volver a leer la carta 💌</p>
+  </div>
+</section>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="cerrarOverlay()">
+  <div class="overlay-content" id="overlayText"></div>
+</div>
+
+<script>
+let page=1;
+
+function abrirCarta(){
+  document.getElementById("sobre").style.display="none";
+  document.getElementById("p1").classList.add("active");
+}
+
+function nextPage(){
+  document.getElementById("p"+page).classList.remove("active");
+  page++;
+  document.getElementById("p"+page).classList.add("active");
+}
+
+function mostrarTexto(texto){
+  document.getElementById("overlayText").innerText=texto;
+  document.getElementById("overlay").style.display="flex";
+}
+
+function cerrarOverlay(){
+  document.getElementById("overlay").style.display="none";
+}
+
+function brillar(){
+  document.querySelector(".titulo-final").style.textShadow="0 0 25px #ff1fa3";
+}
+
+function respuestaSi(){
+  document.getElementById("respuesta").innerText="Gracias, mi vida 💖";
+}
+
+function respuestaNo(){
+  document.getElementById("respuesta").innerText="Está bien 😔";
+}
+
+function resetAll(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove("active"));
+  document.getElementById("sobre").style.display="flex";
+  document.getElementById("respuesta").innerText="";
+  page=1;
+}
+</script>
+
+</body>
+</html>
